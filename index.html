@@ -13,8 +13,19 @@
       --border: #262b38;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
+      --accent: #214478;
+      --accent-2: #2ca05a;
+      --logo-bg: #ffffff;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #214478;
+      --accent-2: #2ca05a;
+      --logo-bg: transparent;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,15 +36,18 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
     }
     header {
       max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 28px 20px;
+      padding: 24px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .brand {
       display: flex;
@@ -41,46 +55,70 @@
       gap: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.25rem;
       letter-spacing: -0.02em;
     }
-    .logo-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0d12;
-      font-weight: 900;
-      padding: 6px 12px;
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      background: var(--logo-bg);
+      padding: 4px 8px;
       border-radius: 10px;
-      font-size: 1.1rem;
-      letter-spacing: 0.02em;
+      transition: background 0.25s;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
     nav a:hover { color: var(--text); }
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .theme-btn:hover { border-color: var(--accent-2); }
     main {
       max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 36px 20px 80px;
       flex: 1;
     }
     .hero {
       text-align: center;
-      padding: 48px 16px 64px;
+      padding: 40px 16px 64px;
     }
-    .hero-symbol {
-      display: inline-block;
-      font-size: 3rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--logo-bg);
+      padding: 14px 24px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transition: background 0.25s;
+    }
+    .hero-logo {
+      height: 84px;
+      width: auto;
     }
     h1 {
       font-size: clamp(2rem, 5vw, 3.2rem);
@@ -96,15 +134,15 @@
     }
     .btn {
       display: inline-block;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
       text-decoration: none;
-      padding: 12px 26px;
+      padding: 12px 28px;
       border-radius: 10px;
       font-weight: 600;
       transition: opacity 0.2s;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.92; }
     .section-title {
       font-size: 1.4rem;
       font-weight: 700;
@@ -123,6 +161,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
+      transition: background 0.25s, border-color 0.25s;
     }
     .card h3 {
       font-size: 1.1rem;
@@ -135,7 +174,7 @@
     .tag {
       display: inline-block;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent-2);
@@ -159,19 +198,22 @@
 <body>
   <header>
     <a href="/" class="brand">
-      <img src="/logo.svg" alt="YNot Play Logo" style="height: 36px; width: auto; border-radius: 8px;" />
+      <img src="/logo.svg" alt="YNot Play Logo" class="brand-logo" />
       <span>YNot Play</span>
     </a>
     <nav>
       <a href="#games">Games &amp; Apps</a>
       <a href="#contact">Contact</a>
-      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/privacy.html">Privacy</a>
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀️ Light</button>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <img src="/logo.svg" alt="YNot Play" style="height: 96px; width: auto; margin-bottom: 16px;" />
+      <div class="hero-logo-wrap">
+        <img src="/logo.svg" alt="YNot Play" class="hero-logo" />
+      </div>
       <h1>Why Not Play?</h1>
       <p>Independent studio crafting clever mobile puzzle games and clean, intuitive applications for Android and iOS.</p>
       <a href="#games" class="btn">Explore Our Projects</a>
@@ -197,7 +239,7 @@
       <h2 class="section-title">Contact &amp; Support</h2>
       <div class="card">
         <p>Have a question, feedback, or need support with one of our games or apps? Reach out directly to our team:</p>
-        <p style="margin-top: 12px;"><strong>Email:</strong> <a href="mailto:office@ynotplay.com" style="color: var(--accent-2); text-decoration: none;">office@ynotplay.com</a></p>
+        <p style="margin-top: 12px;"><strong>Email:</strong> <a href="mailto:office@ynotplay.com" style="color: var(--accent-2); text-decoration: none; font-weight: 600;">office@ynotplay.com</a></p>
       </div>
     </section>
   </main>
@@ -209,5 +251,20 @@
       <a href="mailto:office@ynotplay.com">office@ynotplay.com</a>
     </p>
   </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('ynotplay-theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      btn.textContent = '🌙 Dark';
+    }
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      localStorage.setItem('ynotplay-theme', isLight ? 'light' : 'dark');
+      btn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
+    });
+  </script>
 </body>
 </html>
