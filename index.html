@@ -15,7 +15,6 @@
       --muted: #9ca3af;
       --accent: #214478;
       --accent-2: #2ca05a;
-      --logo-bg: #ffffff;
     }
     body.light {
       --bg: #f8fafc;
@@ -25,7 +24,6 @@
       --muted: #475569;
       --accent: #214478;
       --accent-2: #2ca05a;
-      --logo-bg: transparent;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -52,7 +50,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
@@ -60,12 +58,9 @@
       letter-spacing: -0.02em;
     }
     .brand-logo {
-      height: 38px;
+      height: 36px;
       width: auto;
-      background: var(--logo-bg);
-      padding: 4px 8px;
-      border-radius: 10px;
-      transition: background 0.25s;
+      display: block;
     }
     nav {
       display: flex;
@@ -105,20 +100,11 @@
       text-align: center;
       padding: 40px 16px 64px;
     }
-    .hero-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--logo-bg);
-      padding: 14px 24px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-      transition: background 0.25s;
-    }
     .hero-logo {
-      height: 84px;
+      height: 96px;
       width: auto;
+      margin: 0 auto 20px;
+      display: block;
     }
     h1 {
       font-size: clamp(2rem, 5vw, 3.2rem);
@@ -211,9 +197,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero-logo-wrap">
-        <img src="/logo.svg" alt="YNot Play" class="hero-logo" />
-      </div>
+      <img src="/logo.svg" alt="YNot Play" class="hero-logo" />
       <h1>Why Not Play?</h1>
       <p>Independent studio crafting clever mobile puzzle games and clean, intuitive applications for Android and iOS.</p>
       <a href="#games" class="btn">Explore Our Projects</a>
