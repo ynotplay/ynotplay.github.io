@@ -25,24 +25,42 @@
        transform="scale(0.26458333)"
        id="text1"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Broadway;-inkscape-font-specification:Broadway;text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect1);display:inline;fill:#000000" />
-    <path
-       d="m 165.82689,97.274453 h -5.42603 q -1.63642,-8.784999 -3.70348,-13.005244 -2.06706,-4.220245 -12.48848,-20.067695 -6.45956,-9.732401 -6.45956,-18.603528 0,-9.990783 6.71794,-15.50294 7.66535,-6.373431 19.63706,-6.373431 12.31623,0 19.80931,7.148578 6.28731,5.856666 6.28731,14.813921 0,4.995391 -1.72255,9.387891 -1.63642,4.306372 -5.9428,10.765931 -8.26823,12.230097 -11.36882,18.000636 -3.10059,5.770539 -5.3399,13.435881 z m -2.75608,11.971717 q 11.54108,0 18.86191,5.42603 7.40696,5.42603 7.40696,13.86652 0,8.52661 -6.89019,13.78039 -6.80407,5.16764 -17.91451,5.16764 -11.54108,0 -18.86191,-5.25377 -7.32084,-5.3399 -7.32084,-13.69426 0,-8.69888 7.06245,-14.03878 6.80407,-5.16764 17.65613,-5.25377 z"
-       id="text4"
-       style="font-size:176.389px;font-family:Broadway;-inkscape-font-specification:Broadway;fill:#2ca05a;stroke-width:0.264583"
-       aria-label="!" />
     <g
-       id="g5"
-       transform="translate(58.094137,8.7057494)"
-       style="fill:#214478">
+       id="g6"
+       transform="translate(58.094137,8.7057494)">
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:176.389px;font-family:Broadway;-inkscape-font-specification:Broadway;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#fed001;fill-opacity:1;stroke-width:0.264583"
+         x="71.989861"
+         y="136.11105"
+         id="text4"><tspan
+           id="tspan4"
+           style="stroke-width:0.264583;fill:#fed001;fill-opacity:1"
+           x="71.989861"
+           y="136.11105">!</tspan></text>
       <g
-         id="g4"
-         style="fill:#214478">
-        <path
-           d="m 102.43176,88.532237 27.38853,-40.049262 q 2.75608,-4.3925 3.78961,-5.426029 1.03353,-1.033529 2.66995,-1.033529 1.46417,0 2.41157,0.775147 1.03353,0.775147 1.03353,1.894803 0,1.119657 -1.03353,2.669951 -0.68902,1.119657 -1.72255,2.411569 l -2.75608,3.70348 -70.021613,98.443673 -2.842205,3.87573 q -3.70348,5.16765 -4.73701,6.11505 -0.947402,0.9474 -2.669951,0.9474 -2.756078,0 -2.756078,-2.41157 0,-1.29191 2.497696,-4.22024 L 73.320687,129.5289 70.909118,126.25606 Q 44.726375,91.029933 33.874317,77.163414 23.108386,63.296896 6.4857892,43.659838 H 68.928187 Z"
-           id="text2"
-           style="font-size:176.389px;font-family:Broadway;-inkscape-font-specification:Broadway;stroke-width:0.264583"
-           aria-label="Y" />
+         id="g5">
+        <g
+           id="g4">
+          <text
+             xml:space="preserve"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:176.389px;font-family:Broadway;-inkscape-font-specification:Broadway;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#0055ec;stroke-width:0.264583;fill-opacity:1"
+             x="8.0360832"
+             y="161.2238"
+             id="text2"><tspan
+               id="tspan2"
+               style="stroke-width:0.264583;fill:#0055ec;fill-opacity:1"
+               x="8.0360832"
+               y="161.2238">Y<tspan
+   style="fill:#0055ec;fill-opacity:1"
+   id="tspan3" /></tspan></text>
+        </g>
       </g>
+      <path
+         style="fill:#0055ec;fill-opacity:1;stroke-width:0.264583"
+         id="path3"
+         d="M 173.44532,70.985344 155.61528,81.279525 V 60.691163 Z"
+         transform="translate(-52.569334,48.578207)" />
     </g>
   </g>
 </svg>
