@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YNot Play — Indie Mobile Puzzle & App Studio</title>
   <meta name="description" content="YNot Play creates clever mobile puzzle games and thoughtful apps designed to challenge your mind." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="/logo.png" />
   <style>
     :root {
       --bg: #0f1117;
@@ -14,7 +23,51 @@
       --muted: #9ca3af;
       --accent: #6366f1;
       --accent-2: #22d3ee;
+      --body-text: var(--body-text);
+      --featured-bg: var(--featured-bg);
+      color-scheme: dark;
     }
+    /* light theme: follows the system unless the visitor chose one */
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f7f8fb;
+        --card: #ffffff;
+        --border: #e2e5ee;
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #4f46e5;
+        --accent-2: #0e7490;
+        --body-text: #374151;
+        --featured-bg: #eef0ff;
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --border: #e2e5ee;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #4f46e5;
+      --accent-2: #0e7490;
+      --body-text: #374151;
+      --featured-bg: #eef0ff;
+      color-scheme: light;
+    }
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      margin-left: 16px;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -44,6 +97,8 @@
       font-size: 1.25rem;
       letter-spacing: -0.02em;
     }
+    .logo-img { height: 38px; width: auto; display: block; }
+    .hero-logo { height: 120px; width: auto; display: block; margin: 0 auto 16px; }
     .logo-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0b0d12;
@@ -125,7 +180,7 @@
     }
     .card.featured {
       border-color: var(--accent);
-      background: linear-gradient(160deg, #1b1f35, var(--card));
+      background: linear-gradient(160deg, var(--featured-bg), var(--card));
     }
     .card h3 {
       font-size: 1.1rem;
@@ -164,19 +219,20 @@
 <body>
   <header>
     <a href="/" class="brand">
-      <span class="logo-badge">Y!▶</span>
+      <img class="logo-img" src="/logo.png" alt="YNot Play logo" width="34" height="38" />
       <span>YNot Play</span>
     </a>
     <nav>
       <a href="#games">Games &amp; Apps</a>
       <a href="#contact">Contact</a>
       <a href="/privacy.html">Privacy Policy</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch light/dark theme" title="Switch light/dark theme"></button>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-symbol">Y!▶</div>
+      <img class="hero-logo" src="/logo.png" alt="YNot Play logo" width="120" height="133" />
       <h1>Why Not Play?</h1>
       <p>Independent studio crafting clever mobile puzzle games and clean, intuitive applications for Android and iOS.</p>
       <a href="#games" class="btn">Explore Our Projects</a>
@@ -221,5 +277,24 @@
       <a href="mailto:office@ynotplay.com">office@ynotplay.com</a>
     </p>
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      function isLight() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'light';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      }
+      function paint() { btn.textContent = isLight() ? '☾' : '☀'; }
+      btn.addEventListener('click', function () {
+        var next = isLight() ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        paint();
+      });
+      paint();
+    })();
+  </script>
 </body>
 </html>

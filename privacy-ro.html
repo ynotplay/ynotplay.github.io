@@ -6,6 +6,15 @@
   <title>Politica de confidențialitate — YNot Play</title>
   <meta name="description" content="Politica de confidențialitate a jocurilor și aplicațiilor YNot Play, inclusiv Cuvinte în aer." />
   <link rel="alternate" hreflang="en" href="https://ynotplay.com/privacy.html" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="/logo.png" />
   <style>
     :root {
       --bg: #0f1117;
@@ -15,7 +24,51 @@
       --muted: #9ca3af;
       --accent: #6366f1;
       --accent-2: #22d3ee;
+      --body-text: var(--body-text);
+      --featured-bg: var(--featured-bg);
+      color-scheme: dark;
     }
+    /* light theme: follows the system unless the visitor chose one */
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f7f8fb;
+        --card: #ffffff;
+        --border: #e2e5ee;
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #4f46e5;
+        --accent-2: #0e7490;
+        --body-text: #374151;
+        --featured-bg: #eef0ff;
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --border: #e2e5ee;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #4f46e5;
+      --accent-2: #0e7490;
+      --body-text: #374151;
+      --featured-bg: #eef0ff;
+      color-scheme: light;
+    }
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      margin-left: 16px;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -41,6 +94,8 @@
       font-weight: 700;
       font-size: 1.2rem;
     }
+    .logo-img { height: 38px; width: auto; display: block; }
+    .hero-logo { height: 120px; width: auto; display: block; margin: 0 auto 16px; }
     .logo-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0b0d12;
@@ -71,7 +126,7 @@
       color: var(--accent-2);
     }
     p, li {
-      color: #d1d5db;
+      color: var(--body-text);
       margin-bottom: 12px;
     }
     ul {
@@ -95,10 +150,11 @@
 <body>
   <header>
     <a href="/" class="brand">
-      <span class="logo-badge">Y!▶</span>
+      <img class="logo-img" src="/logo.png" alt="YNot Play logo" width="34" height="38" />
       <span>YNot Play</span>
     </a>
     <span class="top-links">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Comută tema luminoasă/întunecată" title="Comută tema luminoasă/întunecată"></button>
       <a href="/privacy.html" hreflang="en" lang="en">English</a>
       <a href="/">&larr; Înapoi la pagina principală</a>
     </span>
@@ -162,5 +218,24 @@
   <footer>
     &copy; 2026 YNot Play. Toate drepturile rezervate.
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      function isLight() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'light';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      }
+      function paint() { btn.textContent = isLight() ? '☾' : '☀'; }
+      btn.addEventListener('click', function () {
+        var next = isLight() ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        paint();
+      });
+      paint();
+    })();
+  </script>
 </body>
 </html>
